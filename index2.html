@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Issues Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="flex h-screen">
+    
+    <!-- Login/Sign-up Section (Visible when not logged in) -->
+    <section id="login-signup" class="flex-1 flex items-center justify-center">
+        <div class="w-full max-w-sm mx-auto p-8 bg-white rounded-lg shadow-xl">
+            <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Welcome to MyCity</h1>
+            <p class="text-gray-600 text-center mb-6">Sign in or sign up to get started.</p>
+
+            <form id="auth-form">
+                <div class="mb-4">
+                    <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200">
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 font-medium mb-2">Password</label>
+                    <input type="password" id="password" name="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200">
+                </div>
+                <button type="submit" id="login-btn" class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    Sign In
+                </button>
+                <button type="button" id="signup-btn" class="w-full mt-3 bg-gray-200 text-gray-800 px-6 py-3 rounded-lg shadow-md hover:bg-gray-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2">
+                    Sign Up
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Layout (Hidden by default) -->
+    <div id="main-dashboard" class="hidden flex h-screen">
+        <!-- Sidebar Navigation -->
+        <div class="w-64 bg-white shadow-lg p-6 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="text-2xl font-bold text-gray-800">MyCity</div>
+                
+                <!-- Main Navigation Links -->
+                <nav class="space-y-2">
+                    <a href="#" class="nav-link flex items-center px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-blue-600 transition-colors duration-200 active-link" data-target="home">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        Home
+                    </a>
+                    
+                    <details class="group">
+                        <summary class="flex items-center px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-blue-600 transition-colors duration-200 cursor-pointer">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h8m-8 4h8M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            Events
+                            <svg class="w-4 h-4 ml-auto transform group-open:rotate-90 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </summary>
+                        <ul class="ml-8 mt-2 space-y-1">
+                            <li><a href="#" class="nav-link block px-4 py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200" data-target="upcoming-events">Your Upcoming</a></li>
+                            <li><a href="#" class="nav-link block px-4 py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200" data-target="popular-events">Popular</a></li>
+                            <li><a href="#" class="nav-link block px-4 py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200" data-target="bookmarked-events">Bookmarked</a></li>
+                            <li><a href="#" class="nav-link block px-4 py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200" data-target="all-events">All</a></li>
+                        </ul>
+                    </details>
+                    
+                    <details class="group">
+                        <summary class="flex items-center px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-blue-600 transition-colors duration-200 cursor-pointer">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            Complaints
+                            <svg class="w-4 h-4 ml-auto transform group-open:rotate-90 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </summary>
+                        <ul class="ml-8 mt-2 space-y-1">
+                            <li><a href="#" class="nav-link block px-4 py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200" data-target="posted-complaints">Posted</a></li>
+                            <li><a href="#" class="nav-link block px-4 py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200" data-target="voted-complaints">Voted</a></li>
+                            <li><a href="#" class="nav-link block px-4 py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200" data-target="nearby-complaints">Nearby</a></li>
+                            <li><a href="#" class="nav-link block px-4 py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200" data-target="city-complaints">City</a></li>
+                        </ul>
+                    </details>
+                    
+                    <a href="#" class="nav-link flex items-center px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-blue-600 transition-colors duration-200" data-target="your-activity">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Your Activity
+                    </a>
+                    
+                    <a href="#" class="nav-link flex items-center px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-blue-600 transition-colors duration-200" data-target="search">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        Search
+                    </a>
+
+                    <a href="#" class="nav-link flex items-center px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-blue-600 transition-colors duration-200" id="admin-link" data-target="admin-dashboard">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Admin Dashboard
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="mt-8 pt-4 border-t border-gray-200">
+                <div class="flex items-center space-x-4">
+                    <img class="w-10 h-10 rounded-full object-cover" src="https://placehold.co/100x100/A0AEC0/ffffff?text=U" alt="Profile Picture">
+                    <div>
+                        <div class="font-medium text-gray-800" id="profile-name">User Name</div>
+                        <div class="text-sm text-gray-500" id="profile-email">user.email@example.com</div>
+                    </div>
+                </div>
+                <a href="#" id="logout-btn" class="block mt-4 text-center text-red-500 hover:text-red-700 transition-colors duration-200">
+                    Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-8 overflow-y-auto">
+            
+            <!-- Home Section Content -->
+            <section id="home" class="content-section">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Home</h1>
+                    <p class="text-gray-600 mb-8">Welcome to your civic engagement dashboard. Use the links on the left to navigate and the button below to report a new issue.</p>
+                    
+                    <button id="post-complaint-btn" class="bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-blue-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                        Post a Complaint
+                    </button>
+
+                    <div class="mt-12 p-6 bg-white rounded-lg shadow-lg">
+                        <h2 class="text-xl font-semibold text-gray-700 mb-4">Recent Activity</h2>
+                        <ul class="space-y-4">
+                            <li class="p-4 bg-gray-50 rounded-lg">You commented on a complaint about a broken streetlight.</li>
+                            <li class="p-4 bg-gray-50 rounded-lg">You voted up a complaint about a garbage dump.</li>
+                            <li class="p-4 bg-gray-50 rounded-lg">Your complaint about a pothole was resolved.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Complaint Posting Page -->
+            <section id="post-a-complaint" class="content-section hidden">
+                <div class="max-w-xl mx-auto p-8 bg-white rounded-lg shadow-xl">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Post a Complaint</h1>
+                    <p class="text-gray-600 mb-6">Please provide details of the civic issue you have encountered.</p>
+
+                    <form id="complaint-form">
+                        <div class="mb-6">
+                            <label for="category" class="block text-gray-700 font-medium mb-2">Category of Complaint</label>
+                            <select id="category" name="category" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200">
+                                <option value="" disabled selected>Select a category...</option>
+                                <option value="Blockage in Public Toilet">Blockage in Public Toilet</option>
+                                <option value="Uncleaning Public Toilet">Uncleaning Public Toilet</option>
+                                <option value="Yellow Spot (Public Urination Spot)">Yellow Spot (Public Urination Spot)</option>
+                                <option value="Improper Disposal of Fecal Waste/Septage">Improper Disposal of Fecal Waste/Septage</option>
+                                <option value="Open Manholes or Drains">Open Manholes or Drains</option>
+                                <option value="Unsafe Manhole Entry">Unsafe Manhole Entry</option>
+                                <option value="Removal of Debris/Construction Material">Removal of Debris/Construction Material</option>
+                                <option value="Removal of Dead Animals">Removal of Dead Animals</option>
+                                <option value="Stagnant Water on Road/Open Area">Stagnant Water on Road/Open Area</option>
+                                <option value="Overflow of Septic Tanks">Overflow of Septic Tanks</option>
+                                <option value="No Electricity in Public Toilet">No Electricity in Public Toilet</option>
+                                <option value="No Water Supply in Public Toilet">No Water Supply in Public Toilet</option>
+                                <option value="Cleanliness Target Unit (Dirty Spot)">Cleanliness Target Unit (Dirty Spot)</option>
+                                <option value="Garbage Dump">Garbage Dump</option>
+                                <option value="Garbage Vehicle Not Arrived">Garbage Vehicle Not Arrived</option>
+                                <option value="Burning of Garbage in Open Space">Burning of Garbage in Open Space</option>
+                                <option value="Sweeping Not Done">Sweeping Not Done</option>
+                                <option value="Dustbins Not Cleaned">Dustbins Not Cleaned</option>
+                                <option value="Open Defecation">Open Defecation</option>
+                                <option value="Overflow of Sewerage or Storm Water">Overflow of Sewerage or Storm Water</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="description" class="block text-gray-700 font-medium mb-2">Brief Description</label>
+                            <textarea id="description" name="description" rows="4" placeholder="Describe the issue in more detail..." required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200"></textarea>
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="photo" class="block text-gray-700 font-medium mb-2">Upload a Photo (Optional)</label>
+                            <input type="file" id="photo" name="photo" accept="image/*" class="w-full text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+
+                        <button type="submit" class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                            Submit Complaint
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Admin Dashboard Section -->
+            <section id="admin-dashboard" class="content-section hidden">
+                <div class="max-w-7xl mx-auto">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Admin Dashboard</h1>
+                    <p class="text-gray-600 mb-8">Manage and take action on all submitted civic complaints.</p>
+
+                    <div class="overflow-x-auto bg-white rounded-lg shadow-lg mb-8">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Complaint ID
+                                    </th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Category
+                                    </th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Description
+                                    </th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Posted By
+                                    </th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Status
+                                    </th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaints-list" class="bg-white divide-y divide-gray-200">
+                                <!-- Complaints will be dynamically inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-6 bg-white rounded-lg shadow-lg">
+                        <h2 class="text-xl font-semibold text-gray-700 mb-4">Admin Activity</h2>
+                        <ul class="space-y-4" id="admin-activity-list">
+                            <li class="p-4 bg-gray-50 rounded-lg">Admin resolved complaint ID: C1003.</li>
+                            <li class="p-4 bg-gray-50 rounded-lg">Admin marked complaint ID: C1002 as In Progress.</li>
+                            <li class="p-4 bg-gray-50 rounded-lg">Admin reviewed complaint ID: C1001.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Dynamic Content Sections (hidden by default) -->
+            <section id="upcoming-events" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Your Upcoming Events</h1>
+                    <p class="text-gray-600">List of your upcoming booked or saved events will appear here.</p>
+                </div>
+            </section>
+            <section id="popular-events" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Popular Events</h1>
+                    <p class="text-gray-600">This section will show a list of popular events in your city.</p>
+                </div>
+            </section>
+            <section id="bookmarked-events" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Bookmarked Events</h1>
+                    <p class="text-gray-600">You can find your bookmarked events here.</p>
+                </div>
+            </section>
+            <section id="all-events" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">All Events</h1>
+                    <p class="text-gray-600">A comprehensive list of all events will be displayed here.</p>
+                </div>
+            </section>
+            <section id="posted-complaints" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Your Posted Complaints</h1>
+                    <p class="text-gray-600">You can view the complaints you have posted and their status here.</p>
+                </div>
+            </section>
+            <section id="voted-complaints" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Complaints You Voted On</h1>
+                    <p class="text-gray-600">Complaints you've voted on will be listed here.</p>
+                </div>
+            </section>
+            <section id="nearby-complaints" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Nearby Complaints</h1>
+                    <p class="text-gray-600">A map or list of complaints in your immediate vicinity will show here.</p>
+                </div>
+            </section>
+            <section id="city-complaints" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">City Complaints</h1>
+                    <p class="text-gray-600">This section provides a city-wide view of all reported complaints.</p>
+                </div>
+            </section>
+            <section id="your-activity" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Your Activity</h1>
+                    <p class="text-gray-600">A detailed log of your interactions and activity will be displayed here.</p>
+                </div>
+            </section>
+            <section id="search" class="content-section hidden">
+                <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Search</h1>
+                    <p class="text-gray-600">Use this section to search for complaints, events, or specific issues.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
